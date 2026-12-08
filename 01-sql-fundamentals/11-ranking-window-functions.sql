@@ -255,3 +255,15 @@ WHERE DistRank <= 0.4
       equalizing load processing
 */
 ....................................................................................................
+ #4 RULE
+window function can be used together with GROUP BY in the same query , ONLY if the same columns are used.
+
+--rank customer based on their total sales
+SELECT
+CustomerID,
+SUM(Sales)TotalSales,
+RANK() OVER(ORDER BY SUM(Sales) DESC) RankCustomers
+FROM Sales.Orders
+GROUP BY CustomerID
+
+===========================================================================================================================
